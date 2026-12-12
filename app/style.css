@@ -675,7 +675,7 @@ main .page-heading {
   width:var(--width);
   margin:0 auto;
   padding:var(--page-top) 0 var(--page-gap);
-  font:600 clamp(28px,2.5vw,36px)/1.14 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font:400 clamp(28px,2.5vw,36px)/1.14 Georgia,"Times New Roman",serif;
   letter-spacing:-.04em;
   color:var(--ink);
   text-align:left;
@@ -693,28 +693,3 @@ main .access {padding:0 0 42px;display:block}
 .access .gateway{margin:auto;width:min(1040px,90%)}
 main:has(.resources){background:#f5f5f7}
 main .resources{padding-bottom:24px}
-.resources .shelf{gap:clamp(14px,1.6vw,24px);align-items:stretch}
-.resources .shelf section{padding-bottom:4px;max-width:none}
-.resources .shelf img{height:clamp(100px,18svh,182px)}
-.resources .shelf h2{font-size:clamp(18px,1.5vw,21px);margin:16px 18px 12px}
-.resources .shelf a{margin:0 18px;padding:11px 0;line-height:1.35;min-height:44px}
-.resources .shelf span{margin-top:3px;font-size:14px}
-@media(min-width:900px){
- .resources .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(min-width:900px) and (max-height:800px){
- .resources .shelf img{height:clamp(78px,14svh,110px)}
- .resources .shelf h2{margin:12px 16px}
- .resources .shelf a{padding:8px 0;margin:0 16px;font-size:15px}
-}
-@media(max-width:899px){
- .resources .shelf{grid-template-columns:1fr}
- .resources .shelf section{display:grid;grid-template-columns:30% 1fr;padding:0 0 8px;column-gap:4px}
- .resources .shelf img{grid-row:1/5;width:100%;height:100%;object-fit:cover}
- .resources .shelf a,.resources .shelf h2{grid-column:2}
-}
-@media(max-width:560px){
- .resources .shelf section{display:block}
- .resources .shelf img{height:110px}
- .resources .shelf a{padding:12px 0}
-}
