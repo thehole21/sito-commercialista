@@ -1,4 +1,4 @@
-import Link from 'next/link';
-import {servizi,slugs} from '../data';
-export const metadata={title:'Aree di attività'};
-export default function Attivita(){return <article><h1>Aree di attività</h1><div className="directory">{servizi.map(([n,d],i)=><Link key={n} href={'/attivita/'+slugs[i]}><h2>{n}</h2><p>{d}</p><b aria-hidden="true">↗</b></Link>)}</div></article>}
+import Services from '../Services';
+import {photos} from '../data';
+export const metadata={title:'Competenze'};
+export default function Attivita(){return <article><h1>Aree di attività</h1><div className="strip">{['conti','contratti','lavoro'].map(p=><img key={p} src={photos[p]} alt=""/>)}</div><Services/></article>}

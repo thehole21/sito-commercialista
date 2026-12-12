@@ -1,0 +1,2 @@
+import {servizi} from './data';
+export default function Services(){return <div className="services">{servizi.map(([name,description])=><section key={name}><h3>{name}</h3><p>{description}</p></section>)}</div>}
