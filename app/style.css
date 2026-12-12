@@ -328,13 +328,13 @@ body:has(.workspace,.contact-page,.access) .contact-dock{display:none}
 /* Portale */
 .access,.workspace{background:#f2f4f6;min-height:72svh;padding:40px 5% 64px;color:#252830}
 .access{display:grid;place-items:center}
-.access-panel{background:white;border:1px solid #dfe3e7;padding:clamp(22px,4vw,48px);width:min(100%,480px);min-width:0;border-radius:20px;box-shadow:0 16px 50px #232b3810}
-.access-panel h1{font-size:32px}
-.access-panel form{padding:0;background:white}
-.access-panel .action{width:100%;margin-top:18px;border-radius:9px}
-.access-panel .modes{gap:4px;padding:4px;background:#eef0f3;border-radius:12px;margin:20px 0}
-.access-panel .modes button[aria-pressed=false]{background:transparent}
-.access-panel select,.rail select{margin-top:6px}
+
+
+
+
+
+
+
 .workbar,.cabinet,.demo-note{max-width:1350px;margin:auto}
 .workbar,.file-head,.tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .workbar{margin-bottom:24px}
@@ -522,3 +522,81 @@ body:has(.workspace,.contact-page,.access) .contact-dock{display:none}
   .contact-layout #richiesta .pair{display:block}
 }
 @media(max-width:370px){.office-lines>*{grid-template-columns:1fr;gap:2px}}
+
+/* Accesso al portale */
+.access{padding:clamp(32px,5vw,82px) 5%;background:#f5f4f2;grid-template-columns:minmax(0,1fr)}
+.gateway{display:grid;grid-template-columns:.94fr 1.06fr;width:min(100%,1040px);background:white;overflow:hidden;border-radius:26px;box-shadow:0 20px 70px #31241e12}
+.gateway-photo{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:end;background:#322b29;color:white}
+.gateway-photo img{width:100%;height:201%;position:absolute;bottom:0;object-fit:cover;object-position:55% bottom;z-index:-2}
+.gateway-photo:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#150e0de8);z-index:-1}
+.gateway-photo div{padding:clamp(24px,3vw,48px)}
+.gateway-photo span{font-size:14px;letter-spacing:.02em}
+.gateway-photo p{font:400 clamp(34px,3.2vw,52px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:12px 0 0}
+.credentials{padding:clamp(32px,4.7vw,72px);min-width:0}
+.credentials h1{font-size:clamp(32px,3vw,44px);margin:10px 0 26px}
+.credentials form{padding:0;background:transparent}
+.credentials form p{font-size:16px;line-height:1.55;color:#55565b}
+.credentials input,.credentials select{min-height:50px;border-radius:11px}
+.credentials label{margin:16px 0;gap:7px}
+.credentials .action{width:100%;border-radius:11px;display:flex;align-items:center;justify-content:space-between;margin:22px 0 16px;min-height:50px}
+.credentials .demo-info,.credentials>a{font-size:13px;color:#66656b;margin:0}
+.demo-staff{display:grid;padding:12px 16px;background:#faf8f8;border-radius:11px}
+.demo-staff span{font-size:14px;color:#635c5d}
+.switch-role{display:flex;position:relative;isolation:isolate;background:#f0eff0;border-radius:13px;padding:4px;margin-bottom:24px}
+.switch-role:before{content:'';position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:10px;background:white;box-shadow:0 2px 6px #16162216;z-index:-1}
+.switch-role[data-manager="true"]:before{transform:translateX(100%)}
+.switch-role button{border:0;background:transparent;font:550 15px system-ui;flex:1;min-height:44px;cursor:pointer;color:#535359}
+.switch-role button[aria-pressed=true]{color:var(--wine)}
+@media(max-width:800px){
+ .gateway{grid-template-columns:minmax(0,1fr);max-width:530px;border-radius:20px}
+ .gateway-photo{height:clamp(130px,29vw,190px)}
+ .gateway-photo:before{background:linear-gradient(transparent,#140e0de6)}
+ .gateway-photo div{padding:20px 24px}
+ .gateway-photo p{font-size:29px;margin-top:6px}
+ .credentials{padding:clamp(20px,5vw,32px)}
+ .credentials h1{font-size:29px;margin-bottom:18px}
+ .access{padding:20px 4% 32px}
+ .switch-role{margin-bottom:18px}
+}
+
+/* Movimento tipografico e risposte ai comandi */
+@keyframes rise-type{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:.35;transform:translateX(-7px)}to{opacity:1;transform:none}}
+@keyframes draw-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .front-copy>p:first-child,.front-copy h1,.front-copy h1 em,.front-copy>p:nth-child(3),.hero-actions,
+ main h1,.firm-intro p,.office-lines>*,.credentials form,.gateway-photo p,.file-head h2,
+ .practices a,.shelf section,.sheet nav a,.workspace tbody tr:nth-child(-n+5){
+   animation:rise-type .5s cubic-bezier(.2,.7,.25,1) backwards;
+ }
+ .front-copy h1{animation-delay:65ms}
+ .front-copy h1 em{display:inline-block;animation-delay:145ms}
+ .front-copy>p:nth-child(3){animation-delay:210ms}
+ .hero-actions{animation-delay:275ms}
+ .firm-intro p,.office-lines>*:first-child{animation-delay:85ms}
+ .office-lines>*:nth-child(2){animation-delay:145ms}
+ .office-lines>*:last-child{animation-delay:205ms}
+ :is(.practices,.shelf,.sheet nav,.workspace tbody)>:nth-child(2){animation-delay:55ms}
+ :is(.practices,.shelf,.sheet nav,.workspace tbody)>:nth-child(3){animation-delay:105ms}
+ :is(.practices,.sheet nav,.workspace tbody)>:nth-child(n+4){animation-delay:155ms}
+ .file-pane form,.credentials [role=status]:not(:empty),.count{animation:settle .26s ease-out}
+ .switch-role:before{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .bar a,.credentials button,.workspace button,.workspace tbody tr,.office-lines a,.shelf a,.practices h2,.contact-dock svg,.action span,.firm a span{
+   transition:color .2s,background-color .2s,transform .24s;
+ }
+ .workspace tbody tr:hover{background:#f8f6f6}
+ .action:hover span{transform:translateX(4px)}
+ .firm a:hover span{transform:translateY(3px)}
+ .credentials button:active,.workspace button:active{transform:scale(.98)}
+ .contact-dock:hover svg{transform:rotate(-6deg)}
+ .practices a:hover h2,.office-lines a:hover{transform:translateX(3px)}
+ .first-meeting h2:after,.roster>h2:after,.firm-life h2:after,.policy h1:after{
+   content:'';display:block;width:46px;height:2px;background:var(--wine);margin-top:20px;transform-origin:left;
+   animation:draw-rule .55s ease-out backwards;
+ }
+ @supports (animation-timeline:view()){
+   .first-meeting h2:after,.roster>h2:after,.firm-life h2:after,.policy h1:after{
+     animation-timeline:view();animation-range:entry 0% cover 24%;animation-fill-mode:both;
+   }
+ }
+}

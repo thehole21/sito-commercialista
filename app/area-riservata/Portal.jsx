@@ -58,25 +58,47 @@ export default function Portal(){
   <Archive key={user.id} db={demoUser?demo:db} account={user} clients={demoUser?customers:clients}/>
   {demoUser&&<p className="demo-note">Solo documenti di prova. I file restano disponibili cambiando profilo e si cancellano al ricaricamento della pagina.</p>}
  </div>;
- return <div className="access"><div className="access-panel">
-  <small>Studio Di Gregorio & Associati</small><h1>Area riservata</h1>
-  {db?<form onSubmit={login}>
-   <div className="modes">{['Cliente','Direzione'].map((name,i)=><button type="button" disabled={busy} key={name} aria-pressed={manager===Boolean(i)} onClick={()=>{setManager(Boolean(i));setMessage('')}}>{name}</button>)}</div>
-   <label>Email<input type="email" autoComplete="username" name="email" required disabled={!db}/></label>
-   <label>Password<input type="password" autoComplete="current-password" name="password" required disabled={!db}/></label>
-   <button className="action" disabled={busy||!db}>{busy?'Accesso in corso…':'Accedi'}</button>
-   <p role="status">{db?message:'Il portale è in fase di attivazione.'}</p>
-   <a href="mailto:info@studiodigregorio.it?subject=Accesso%20area%20riservata">Assistenza per l’accesso</a>
-  </form>:<>
-   <p>Demo locale · Scegli il tuo profilo di prova.</p>
-   <div className="modes">{['Cliente','Direzione'].map((name,i)=><button key={name} aria-pressed={manager===Boolean(i)} onClick={()=>setManager(Boolean(i))}>{name}</button>)}</div>
-   {manager?<p>Gestisci le cartelle dei clienti e carica i documenti da condividere.</p>:
-   <label>Profilo cliente<select value={selected} onChange={e=>setSelected(e.target.value)}>{customers.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>}
-   <button className="action" onClick={()=>setDemoUser(manager?{id:'staff',direzione:true}:customers.find(c=>c.id===selected))}>{manager?'Apri gestione clienti':'Apri il mio archivio'}</button>
-  </>}
- </div></div>
+ function enterDemo(event){
+  event.preventDefault();
+  setDemoUser(manager ? {id:'staff',direzione:true} : customers.find(c=>c.id===selected));
+ }
+ return <div className="access">
+  <div className="gateway">
+   <div className="gateway-photo" aria-hidden="true">
+    <img src="/studio-editoriale.png" width="1254" height="1254" alt=""/>
+    <div><span>Studio Di Gregorio & Associati</span>
+     <p key={String(manager)}>{manager?'Gestione clienti':'Archivio personale'}</p>
+    </div>
+   </div>
+   <div className="credentials">
+    <small>{db?'Studio Di Gregorio & Associati':'Modalità demo · Dati fittizi'}</small>
+    <h1>Area riservata</h1>
+    <div role="group" aria-label="Tipo di accesso" className="switch-role" data-manager={manager}>
+     {['Cliente','Direzione'].map((role,index)=>
+      <button key={role} type="button" disabled={busy} aria-pressed={manager===Boolean(index)}
+       onClick={()=>{setManager(Boolean(index));setMessage('')}}>{role}</button>)}
+    </div>
+    <form key={String(manager)} onSubmit={db?login:enterDemo}>
+     <p>{manager?'Seleziona un cliente e condividi i documenti nella sua cartella.':'Consulta i documenti preparati dallo studio e scarica le tue copie.'}</p>
+     {db ? <>
+      <label>Email<input type="email" name="email" autoComplete="username" required/></label>
+      <label>Password<input type="password" name="password" autoComplete="current-password" required/></label>
+     </> : manager ?
+      <div className="demo-staff"><strong>Direzione dello studio</strong><span>{customers.length} clienti di prova</span></div> :
+      <label>Profilo di prova<select value={selected} onChange={event=>setSelected(event.target.value)}>
+       {customers.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
+      </select></label>}
+     <button className="action" disabled={busy}>
+      {busy?'Accesso in corso…':manager?'Apri gestione clienti':'Accedi all’archivio'} <span aria-hidden="true">→</span>
+     </button>
+     <div role="status">{message}</div>
+    </form>
+    {db?<a href="mailto:info@studiodigregorio.it?subject=Assistenza%20accesso">Assistenza per l’accesso</a>:
+     <p className="demo-info">Usa solo file di prova. Ricaricando la pagina, i caricamenti vengono cancellati.</p>}
+   </div>
+  </div>
+ </div>;
 }
-
 function Archive({db,account,clients}){
  const [id,setId]=useState(account.direzione?(clients[0]?.id||''):account.id);
  const [folder,setFolder]=useState('revisione');
@@ -153,7 +175,7 @@ function Archive({db,account,clients}){
   </div>
   <section className="file-pane">
    {!id?<p>Nessun cliente registrato.</p>:<>
-   <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2>{folders[folder]}</h2></div>
+   <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2 key={path}>{folders[folder]}</h2></div>
    {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{adding?'Annulla':'+ Carica documento'}</button>}</div>
    {account.direzione&&adding&&<form key={path} onSubmit={upload}>
     <label>Destinazione · {current?.nome} / {folders[folder]}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
