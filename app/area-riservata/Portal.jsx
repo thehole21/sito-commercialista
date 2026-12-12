@@ -63,7 +63,7 @@ export default function Portal(){
   setDemoUser(manager ? {id:'staff',direzione:true} : customers.find(c=>c.id===selected));
  }
  return <div className="access">
-  <div className="gateway">
+  <h1 className="page-heading">Area riservata</h1><div className="gateway">
    <div className="gateway-photo" aria-hidden="true">
     <img src="/studio-editoriale.png" width="1254" height="1254" alt=""/>
     <div><span>Studio Di Gregorio & Associati</span>
@@ -72,7 +72,7 @@ export default function Portal(){
    </div>
    <div className="credentials">
     <small>{db?'Studio Di Gregorio & Associati':'Modalità demo · Dati fittizi'}</small>
-    <h1>Area riservata</h1>
+    <h2>{manager?'Accesso direzione':'Accesso clienti'}</h2>
     <div role="group" aria-label="Tipo di accesso" className="switch-role" data-manager={manager}>
      {['Cliente','Direzione'].map((role,index)=>
       <button key={role} type="button" disabled={busy} aria-pressed={manager===Boolean(index)}

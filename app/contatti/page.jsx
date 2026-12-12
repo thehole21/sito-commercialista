@@ -7,10 +7,10 @@ export const metadata = {title:'Contatti'};
 export default async function Contacts({searchParams}) {
   const {area} = await searchParams;
   return <div className="contact-page">
-    <article className="contact-layout">
+    <h1 className="page-heading">Contatti</h1><article className="contact-layout">
       <section className="office">
         <small>Segreteria · Roma</small>
-        <h1>Come possiamo aiutarti?</h1>
+        
         <div className="office-lines">
           <a href="tel:+39068540195"><span>Telefono</span>06 854 0195</a>
           <a href="mailto:info@studiodigregorio.it"><span>Email</span>info@studiodigregorio.it</a>

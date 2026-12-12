@@ -15,9 +15,7 @@ export default async function Area({params}){
  if(index<0) notFound();
  const [title,intro]=servizi[index];
  const [first,body,second,more,note]=details[index];
- return <article>
-   <Link href="/attivita">← Tutte le aree</Link>
-   <h1>{title}</h1><p className="opening">{intro}</p>
+ return <article className="index-page detail-page"><h1 className="page-heading">{title}</h1><Link href="/attivita">← Tutte le aree</Link><p className="opening">{intro}</p>
    <div className="split">
      <div><h2>{first}</h2><p>{body}</p><h2>{second}</h2><p>{more}</p></div>
      <aside><h2>Primo colloquio</h2><p>{note}</p>

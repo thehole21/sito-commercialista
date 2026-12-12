@@ -21,11 +21,11 @@ function Scene({library = false}) {
 }
 
 export default function Studio() {
-  return <div className="firm">
+  return <div className="firm"><h1 className="page-heading">Lo studio</h1>
     <section className="firm-intro">
       <div>
         <small>Lo studio · Roma, 1988</small>
-        <h1>Di padre <em>in figlio.</em></h1>
+        <h2>Di padre <em>in figlio.</em></h2>
         <p>La famiglia Di Gregorio esercita la professione a Roma dal 1988. Oggi, a Palazzo Fontana, due generazioni condividono il lavoro quotidiano accanto a imprenditori e professionisti.</p>
         <a href="#referenti">Trova il tuo referente <span aria-hidden="true">↓</span></a>
       </div>
