@@ -8,7 +8,7 @@ export default function Home(){
    <p>Roma · Dal 1988</p>
    <h1>Studio Di Gregorio<br/><em>& Associati</em></h1>
    <p>Commercialisti, revisori legali e consulenti del lavoro.</p>
-   <div><Link href="/studio">Scopri lo studio</Link><Link href="/attivita">Aree di attività →</Link></div>
+   <div className="hero-actions"><Link href="/studio">Scopri lo studio</Link><Link href="/attivita">Aree di attività <span aria-hidden="true">→</span></Link></div>
   </div>
  </section>
  <section className="first-meeting">
