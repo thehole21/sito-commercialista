@@ -1,0 +1,2 @@
+export const metadata={title:'Contatti'};
+export default function Contatti(){return <article><h1>Contatti</h1><div className="story"><h2>Palazzo Fontana</h2><div><p>Via Nomentana 761<br/>00137 Roma (RM)</p><a href="https://www.google.com/maps/search/?api=1&query=Via+Nomentana+761+Roma">Indicazioni stradali ↗</a></div></div><div className="story"><h2>Segreteria</h2><div><a className="resource" href="tel:+39068540195">+39 06 8540195</a><a className="resource" href="mailto:info@studiodigregorio.it">info@studiodigregorio.it</a><p>Fax +39 06 86896814</p></div></div></article>}
