@@ -16,7 +16,7 @@ header{position:sticky;top:0;background:#fffffffa;backdrop-filter:blur(16px);bor
 .bar nav a{position:relative;text-decoration:none;padding:12px 0;font-weight:500;font-size:15px}
 .bar nav a:after{content:'';position:absolute;inset:auto 0 6px;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .28s}
 .bar nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
-.menu-toggle{display:none}
+
 main{min-height:65svh}
 article,.title{width:var(--width);margin:auto;padding-block:clamp(38px,5vw,84px)}
 
@@ -54,7 +54,7 @@ form label{display:grid;gap:5px;margin:12px 0;font-size:14px;font-weight:550}
 input,textarea,select{width:100%;min-width:0;background:white;color:var(--ink);border:1px solid #cdc9c6;border-radius:8px;font:inherit;font-weight:400;font-size:16px;padding:11px;min-height:45px}
 textarea{resize:vertical}
 form p{font-size:14px;color:#565458}
-.action,.contact-float,.menu-toggle{background:var(--wine);color:white;min-height:44px;border:0;border-radius:30px;font:500 15px/1.4 system-ui;padding:12px 20px;cursor:pointer;text-decoration:none;transition:transform .2s}
+.action,.contact-float{background:var(--wine);color:white;min-height:44px;border:0;border-radius:30px;font:500 15px/1.4 system-ui;padding:12px 20px;cursor:pointer;text-decoration:none;transition:transform .2s}
 .action,.contact-float{display:inline-block}
 .action:hover,.contact-float:hover{color:white;background:#72192f;transform:translateY(-2px)}
 .contact-float{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:18px;box-shadow:0 4px 18px #30101b30;z-index:3}
@@ -76,8 +76,8 @@ footer a:hover{text-decoration:underline}
 @keyframes enter{from{opacity:.3;transform:translateY(9px)}}
 
 @media(max-width:980px){
- .bar{min-height:68px;width:90%}.menu-toggle{display:block;background:transparent;color:var(--ink);padding:10px 0}
- .bar nav{display:none}.bar nav[data-open=true]{position:absolute;top:100%;inset-inline:0;display:grid;gap:0;max-height:75svh;overflow:auto;overscroll-behavior:contain;background:white;padding:10px 5% 22px;box-shadow:0 14px 18px #1111}
+
+
  .title{display:grid;gap:16px}.title p{max-width:58ch}
  .foot{display:grid;grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}.foot>div:nth-child(2){padding:0}.foot>div:nth-child(2):before{display:none}
  .split{gap:4vw;grid-template-columns:1fr 1fr}.split>*{min-width:0}
@@ -172,3 +172,123 @@ footer a:hover{text-decoration:underline}
 }
 @media(prefers-reduced-motion:reduce){.shelf a:hover{transform:none}}
 .practice-photo,.panorama{display:block;width:100%;object-fit:cover} .front-copy{overflow-wrap:anywhere} .front-copy em{white-space:normal}
+
+/* Compact navigation */
+.nav-icon {display:none}
+html:has(#mobile-nav[open]) {overflow:hidden}
+#mobile-nav {
+  position:fixed;inset:0;margin:0 0 0 auto;padding:0;border:0;
+  width:min(440px,100%);max-width:100%;height:100dvh;max-height:100dvh;
+  background:white;color:var(--ink);overscroll-behavior:contain;
+}
+#mobile-nav::backdrop {background:rgb(17 18 21 / 38%);backdrop-filter:blur(4px)}
+#mobile-nav[open] {animation:open-sheet .24s ease-out}
+@keyframes open-sheet {from {transform:translateX(32px);opacity:.5}}
+.sheet {min-height:100%;padding:0 6% max(24px,env(safe-area-inset-bottom))}
+.sheet-head {display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.sheet-head button {order:2}
+.sheet nav {display:grid;gap:0;margin-top:18px}
+.sheet nav a {
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:clamp(54px,8.5dvh,72px);padding:10px 0;
+  border-bottom:1px solid var(--rule);font-size:clamp(18px,4.7vw,21px);
+  line-height:1.3;letter-spacing:-.025em;font-weight:520;
+}
+.sheet nav a:after {
+  position:static;flex:none;width:8px;height:8px;margin-right:5px;
+  background:none;border-top:1.5px solid;border-right:1.5px solid;
+  transform:rotate(45deg);transform-origin:center;
+}
+.sheet nav a:is(:hover,[aria-current]):after {transform:rotate(45deg)}
+.sheet nav a[aria-current] {color:var(--wine);font-weight:650}
+@media(max-width:1100px){
+  :root {--width:min(90%,920px)}
+  .bar {width:90%;min-height:68px}
+  .bar .desktop-links {display:none}
+  .bar img {width:clamp(175px,54vw,228px);max-width:100%;margin-top:-6px}
+  .nav-icon {
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    gap:5px;width:48px;height:48px;border:0;background:transparent;
+    padding:0;margin-right:-10px;color:var(--ink);cursor:pointer;border-radius:12px;
+  }
+  .nav-icon span {width:23px;height:2px;background:currentColor;border-radius:2px}
+  .nav-icon:active {background:var(--paper)}
+  .close-icon span:first-child {transform:translateY(3.5px) rotate(45deg)}
+  .close-icon span:last-child {transform:translateY(-3.5px) rotate(-45deg)}
+  .front {min-height:calc(100svh - 69px)}
+  .front-copy {padding-block:64px 105px}
+  .legal {min-height:86px;padding-right:224px}
+  .legal a {display:inline-flex;align-items:center;min-height:44px}
+  .foot,.legal {width:var(--width)}
+  .split>*,.story>*,.archive,.document span,.foot>div,.shelf section {min-width:0;overflow-wrap:anywhere}
+  .services a {gap:22px}
+  .login {gap:30px}
+  .login .action {white-space:normal}
+  .resources {padding-inline:5%}
+  .shelf section {max-width:none}
+  .document {text-align:left;white-space:normal}
+  input,textarea,select {max-width:100%;font-size:16px}
+  .archive form {padding:22px}
+  .archive input[type=file] {overflow:hidden;text-overflow:ellipsis}
+  .archive input::file-selector-button {display:block;padding:10px 14px;margin-bottom:8px;border:0;border-radius:8px;background:var(--paper)}
+  .related a,.desk .visit a,.story a,.foot a {display:inline-flex;align-items:center;min-height:44px}
+  .foot span a {min-height:0}
+  .foot>div {align-content:start}
+  .contact-float {right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+  .portal-head {flex-wrap:wrap}
+  .front-copy a {font-size:16px}
+}
+@media(max-width:800px){
+  .login,.split,.story {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-block:24px}
+  .login {margin:auto}
+  .login img {max-width:245px;width:100%;height:auto}
+  .login h1 {font-size:30px}
+  .login .try {padding:22px}
+  .login .try .action {width:100%}
+  .legal {display:grid;grid-template-columns:1fr;padding:12px 0;gap:0;justify-items:start}
+  .legal span {margin:0 0 5px}
+  .legal a {padding:6px 0}
+  .foot {gap:16px}
+  .contact-float {font-size:13px;padding:10px 12px;gap:7px;right:max(10px,env(safe-area-inset-right))}
+}
+@media(max-width:600px){
+  body {font-size:16px;line-height:1.52}
+  article {padding-block:30px 44px}
+  h1,.desk h1 {font-size:clamp(28px,7.6vw,35px);line-height:1.13}
+  h2,.shelf h2 {font-size:22px;line-height:1.24}
+  .opening,.story p,.front-copy p {font-size:16px;line-height:1.55}
+  .front-copy h1 {font-size:clamp(33px,9vw,46px);margin:14px 0}
+  .front-copy div {display:grid;grid-template-columns:1fr;gap:4px;justify-items:start;margin-top:20px}
+  .front-copy a {min-height:46px;font-size:15px}
+  .front-copy a:last-child {padding-inline:12px}
+  .front-copy {padding:80px 0 96px}
+  .front img {object-position:48% center}
+  .services a {gap:8px 14px}
+  .services span,.shelf span {font-size:15px}
+  .related {display:grid;gap:0}
+  .related a {border-bottom:1px solid var(--rule)}
+  .reach {display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  #richiesta,.archive form,aside,.login form {padding:19px;border-radius:17px}
+  #richiesta label {margin-top:13px}
+  #richiesta textarea {min-height:124px}
+  #richiesta .action,.archive .action {font-size:15px;white-space:normal}
+  .desk .channels {margin:16px 0}
+  .channels a {padding:12px 0}
+  .shelf {grid-template-columns:minmax(0,1fr);gap:18px}
+  .shelf h2 {margin:18px}
+  .shelf a {margin:0 18px}
+  .foot {padding:21px 0}
+  .foot>div {font-size:14px}
+  .legal {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .portal-head .action {width:auto}
+  .document {gap:6px;margin:0}
+  .document span {font-weight:600;max-width:100%}
+  .archive select {text-overflow:ellipsis}
+}
+@media(max-height:500px) and (max-width:1100px){
+  .bar,.sheet-head {min-height:56px}
+  .sheet nav {margin-top:0}
+  .sheet nav a {min-height:46px;font-size:17px}
+  .front-copy {padding-block:32px 85px}
+}
+@media(prefers-reduced-motion:reduce){#mobile-nav[open],.sheet nav{animation:none}}

@@ -1,11 +1,61 @@
 'use client';
+
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {useState,useRef,useEffect} from 'react';
-const links=[['Home','/'],['Lo studio','/studio'],['Aree di attività','/attivita'],['Link utili','/risorse'],['Area riservata','/area-riservata'],['Contatti','/contatti']];
-export default function Nav(){
- const path=usePathname(), [open,setOpen]=useState(false), toggle=useRef(null);
- useEffect(()=>setOpen(false),[path]); return <div className="navigation" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}}>
- <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="primary-menu" onClick={()=>setOpen(!open)}>{open?'Chiudi ×':'Menu ☰'}</button>
- <nav id="primary-menu" data-open={open} aria-label="Navigazione principale">{links.map(([label,url])=><Link key={url} href={url} onClick={()=>setOpen(false)} aria-current={(path===url||(url!=='/'&&path.startsWith(url+'/')))?'page':undefined}>{label}</Link>)}</nav></div>
+import {useEffect, useRef, useState} from 'react';
+
+const links = [
+  ['Home', '/'],
+  ['Lo studio', '/studio'],
+  ['Aree di attività', '/attivita'],
+  ['Link utili', '/risorse'],
+  ['Area riservata', '/area-riservata'],
+  ['Contatti', '/contatti']
+];
+
+export default function Nav() {
+  const path = usePathname();
+  const panel = useRef(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1101px)');
+    function closeOnResize() {
+      if (wide.matches) panel.current?.close();
+    }
+    wide.addEventListener('change', closeOnResize);
+    return () => wide.removeEventListener('change', closeOnResize);
+  }, []);
+
+  useEffect(() => { panel.current?.close(); }, [path]);
+
+  function items() {
+    return links.map(([label, url]) => {
+      const current = path === url || (url !== '/' && path.startsWith(url + '/'));
+      return <Link key={url} href={url} aria-current={current ? 'page' : undefined}
+        onClick={() => panel.current?.close()}>{label}</Link>;
+    });
+  }
+
+  return <div className="navigation">
+    <nav className="desktop-links" aria-label="Navigazione principale">{items()}</nav>
+    <button className="nav-icon" type="button" aria-label="Apri navigazione"
+      aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded={open}
+      onClick={() => { panel.current.showModal(); setOpen(true); }}>
+      <span/><span/><span/>
+    </button>
+    <dialog id="mobile-nav" ref={panel} aria-label="Navigazione" onClose={() => setOpen(false)}
+      onClick={event => { if (event.target === panel.current) panel.current.close(); }}>
+      <div className="sheet">
+        <div className="sheet-head">
+          <button type="button" className="nav-icon close-icon" aria-label="Chiudi navigazione"
+            onClick={() => panel.current.close()}><span/><span/></button>
+          <Link href="/" aria-label="Home dello studio" onClick={() => panel.current.close()}>
+            <img width="400" height="76" src="https://www.studiodigregorio.it/wordpress/wp-content/uploads/2015/05/logo-studio-di-gregorio11.png" alt="Studio Di Gregorio"/>
+          </Link>
+        </div>
+        <nav aria-label="Pagine del sito">{items()}</nav>
+      </div>
+    </dialog>
+  </div>;
 }
