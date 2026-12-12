@@ -9,8 +9,8 @@ const links = [
   ['Lo studio', '/studio'],
   ['Aree di attività', '/attivita'],
   ['Link utili', '/risorse'],
-  ['Area riservata', '/area-riservata'],
-  ['Contatti', '/contatti']
+  ['Contatti', '/contatti'],
+  ['Area riservata', '/area-riservata']
 ];
 
 export default function Nav() {
@@ -32,8 +32,14 @@ export default function Nav() {
   function items() {
     return links.map(([label, url]) => {
       const current = path === url || (url !== '/' && path.startsWith(url + '/'));
-      return <Link key={url} href={url} aria-current={current ? 'page' : undefined}
-        onClick={() => panel.current?.close()}>{label}</Link>;
+      const reserved = url === '/area-riservata';
+      return <Link key={url} className={reserved ? 'private-entry' : undefined} href={url} aria-current={current ? 'page' : undefined}
+        onClick={() => panel.current?.close()}>
+        {reserved && <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-2z"/><circle cx="17" cy="7" r="1"/>
+        </svg>}
+        {label}
+      </Link>;
     });
   }
 

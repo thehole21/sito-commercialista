@@ -462,3 +462,63 @@ body:has(.workspace,.contact-page,.access) .contact-dock{display:none}
   .front-copy .hero-actions a{padding:10px 14px;font-size:14px;gap:6px}
 }
 @media(max-width:365px){.front-copy .hero-actions a{width:100%}}
+
+/* Accesso clienti e direzione */
+.bar .desktop-links{align-items:center}
+.bar nav a.private-entry{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;padding:10px 17px;border-radius:12px;
+  background:#f7edf0;color:#812039;border:1px solid #ead3da;
+  font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s;
+}
+.bar nav a.private-entry::after{display:none}
+.bar nav a.private-entry:is(:hover,:focus-visible,[aria-current]){
+  color:#fff;background:#83223a;border-color:#83223a;
+}
+.sheet nav a.private-entry{margin:20px 0 6px;min-height:54px;font-size:17px}
+@media(min-width:1101px) and (max-width:1250px){
+  .bar .desktop-links{gap:20px}
+  .bar nav a{font-size:14px}
+}
+
+/* Segreteria e sede */
+.contact-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(36px,6vw,92px);align-items:start;
+  width:min(90%,1170px);padding-block:clamp(36px,5vw,76px);
+}
+.office{min-width:0}
+.office h1{font-size:clamp(34px,3.55vw,52px);line-height:1.04;letter-spacing:-.05em;max-width:15ch;margin:14px 0 30px}
+.office-lines{margin-bottom:26px;font-variant-numeric:tabular-nums}
+.office-lines>*{
+  display:grid;grid-template-columns:26% minmax(0,1fr);align-items:center;gap:8px;
+  border-top:1px solid #dcdce0;padding:14px 0;margin:0;
+  text-decoration:none;font-size:clamp(15px,1.22vw,18px);font-weight:550;overflow-wrap:anywhere;
+}
+.office-lines span{font-size:14px;color:#66656c;font-weight:450}
+.location{background:white;border-radius:18px;overflow:hidden;border:1px solid #e3e3e7}
+.office-map{display:block;width:100%;height:clamp(176px,15vw,220px);border:0;filter:invert(.91) grayscale(1) contrast(.92)}
+.address{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:16px 20px}
+.address h2{font-size:18px;margin:0 0 4px;letter-spacing:-.025em}
+.address p,.address a{font-size:14px;margin:0}
+.address p{color:#5e6067}
+.address a{display:flex;align-items:center;color:var(--wine);font-weight:600;min-height:44px;text-decoration:none}
+.address a:hover,.office-lines a:hover{text-decoration:underline}
+.contact-layout #richiesta{min-width:0;scroll-margin-top:12px}
+.contact-layout #richiesta .pair{display:block}
+@media(max-width:900px){
+  .contact-layout{grid-template-columns:1fr;max-width:720px;gap:30px}
+  .office h1{max-width:none}
+  .office-map{height:210px}
+  .contact-layout #richiesta .pair{display:flex}
+}
+@media(max-width:600px){
+  .contact-layout{grid-template-columns:minmax(0,1fr);padding-block:28px 42px;gap:22px}
+  .office h1{font-size:33px;margin-bottom:22px}
+  .office-lines>*{grid-template-columns:68px minmax(0,1fr);font-size:15px}
+  .office-lines span{font-size:13px}
+  .office-map{height:174px}
+  .address{padding:14px 16px}
+  .contact-layout #richiesta .pair{display:block}
+}
+@media(max-width:370px){.office-lines>*{grid-template-columns:1fr;gap:2px}}
