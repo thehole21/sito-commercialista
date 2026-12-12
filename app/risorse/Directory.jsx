@@ -1,6 +1,3 @@
-'use client';
-import {useState} from 'react';
-
 const groups=[
  {name:'Servizi fiscali',photo:'1450101499163-c8848c66ca85',items:[
  ['Scadenzario fiscale','Cerca un adempimento per data o contribuente.','www1.agenziaentrate.gov.it/servizi/scadenzario/main.php'],
@@ -17,18 +14,10 @@ const groups=[
 ];
 
 export default function Directory(){
- const [query,setQuery]=useState('');
- const needle=query.trim().toLocaleLowerCase('it');
- const results=groups.map(group=>({...group,items:group.items.filter(item=>[group.name,...item].join(' ').toLocaleLowerCase('it').includes(needle))})).filter(g=>g.items.length);
- return <>
-  <div className="searchbox"><label htmlFor="find">Cerca tra le risorse</label>
-   <input id="find" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Es. scadenze, albo, lavoro…"/>
-  </div>
-  <div className="shelf">{results.map(group=><section key={group.name}>
+ return <div className="shelf">{groups.map(group=><section key={group.name}>
    <img width="720" height="450" alt="" src={'https://images.unsplash.com/photo-'+group.photo+'?auto=format&fit=crop&w=800&q=82'}/>
    <h2>{group.name}</h2>
    {group.items.map(([title,text,url])=><a href={'https://'+url} key={url}><strong>{title} ↗</strong><span>{text}</span></a>)}
   </section>)}</div>
-  <div role="status">{!results.length&&<>Nessuna risorsa trovata. <button className="action" onClick={()=>setQuery('')}>Mostra tutte</button></>}</div>
- </>;
+  ;
 }

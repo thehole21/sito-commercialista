@@ -292,3 +292,106 @@ html:has(#mobile-nav[open]) {overflow:hidden}
   .front-copy {padding-block:32px 85px}
 }
 @media(prefers-reduced-motion:reduce){#mobile-nav[open],.sheet nav{animation:none}}
+
+/* Contatti e percorsi */
+.contact-dock{position:fixed;right:max(15px,env(safe-area-inset-right));top:54%;z-index:5;display:flex;align-items:center;gap:12px;padding:14px;background:#fff;color:var(--wine);box-shadow:0 3px 22px #15152429;border:1px solid #e8e5e5;border-radius:16px;text-decoration:none}
+.contact-dock span{display:none;font-size:14px;font-weight:600}
+.contact-dock:is(:hover,:focus-visible) span{display:block}
+body:has(.workspace,.contact-page,.access) .contact-dock{display:none}
+.legal{padding-right:0;min-height:56px}
+.first-meeting,.people section{width:var(--width);margin:auto;display:grid;grid-template-columns:1fr 1.3fr;gap:6vw;padding-block:clamp(42px,6vw,88px)}
+.first-meeting h2{margin-top:12px;font:400 clamp(30px,3vw,46px) Georgia,serif;letter-spacing:-.04em}
+.first-meeting a,.people a{color:var(--wine);font-weight:550}
+.people{margin-bottom:52px}
+.people section{width:100%;border-top:1px solid var(--rule);padding-block:26px}
+.people h3{margin:8px 0;font-size:21px}
+.people p{margin:0}
+.people a{overflow-wrap:anywhere}
+.practices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 30px;margin:36px 0}
+.practices a{display:block;text-decoration:none;padding-top:20px;border-top:1px solid var(--rule)}
+.practices svg{color:var(--wine);transition:transform .25s}
+.practices a:hover svg{transform:translateY(-4px)}
+.practices a:hover{border-color:var(--wine)}
+.practices h2{font-size:21px;margin:16px 0 10px}
+.practices p{color:#515158;font-size:15px}
+.resources h1{margin-bottom:36px}
+.mini-map{height:166px;margin:16px 0 8px;overflow:hidden;border-radius:14px;background:#212225}
+.mini-map iframe,.mini-map button{width:100%;height:100%;border:0}
+.mini-map iframe{filter:invert(.92) grayscale(1) contrast(.9)}
+.mini-map button{cursor:pointer;background:#242527;color:white;font:inherit;text-decoration:underline;text-underline-offset:5px}
+.mini-map button:hover{background:#393a3e}
+.reach{align-items:start}
+.desk h1{font-size:clamp(32px,3vw,46px)}
+.desk .channels{margin:18px 0}
+.desk .channels a{padding:10px 0;font-size:19px}
+
+/* Portale */
+.access,.workspace{background:#f2f4f6;min-height:72svh;padding:40px 5% 64px;color:#252830}
+.access{display:grid;place-items:center}
+.access-panel{background:white;border:1px solid #dfe3e7;padding:clamp(22px,4vw,48px);width:min(100%,480px);min-width:0;border-radius:20px;box-shadow:0 16px 50px #232b3810}
+.access-panel h1{font-size:32px}
+.access-panel form{padding:0;background:white}
+.access-panel .action{width:100%;margin-top:18px;border-radius:9px}
+.access-panel .modes{gap:4px;padding:4px;background:#eef0f3;border-radius:12px;margin:20px 0}
+.access-panel .modes button[aria-pressed=false]{background:transparent}
+.access-panel select,.rail select{margin-top:6px}
+.workbar,.cabinet,.demo-note{max-width:1350px;margin:auto}
+.workbar,.file-head,.tools{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.workbar{margin-bottom:24px}
+.workbar h1{font-size:clamp(24px,2.4vw,34px);margin:7px 0 0;overflow-wrap:anywhere}
+.workspace button{font:500 14px system-ui;cursor:pointer;min-height:44px}
+.workspace button:not(.action){border:1px solid #dce0e6;background:white;padding:9px 14px;border-radius:8px;color:#303641}
+.workspace button:not(.action):hover{background:#eef1f5}
+.cabinet{display:grid;grid-template-columns:260px minmax(0,1fr);background:white;min-height:520px;overflow:hidden;border-radius:16px;border:1px solid #dce0e6}
+.rail{background:#22262d;color:#fff;padding:22px 14px;min-width:0}
+.rail strong,.rail label{display:block;font-size:13px;font-weight:550;color:#d9dde5;margin:6px 10px 14px}
+.rail select{font-size:15px;text-overflow:ellipsis}
+.rail div{display:grid;gap:3px}
+.workspace .rail button:not(.action){background:transparent;color:#e6e9ef;border:0;text-align:left}
+.workspace .rail button[aria-pressed=true]:not(.action),.workspace .rail button:not(.action):hover{background:#414752;color:white;box-shadow:inset 3px 0 #e18b9d}
+.file-pane{padding:clamp(18px,3vw,40px);min-width:0}
+.file-pane h2{font-size:24px;margin:6px 0 0}
+.file-pane form{padding:20px;margin-top:18px}
+.file-pane .action{border-radius:8px}
+.tools{margin-top:28px;flex-wrap:nowrap;gap:8px}
+.tools input{max-width:380px}
+.file-pane table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.file-pane :is(th,td){text-align:left;padding:12px 8px;border-bottom:1px solid #e7e9ed;overflow-wrap:anywhere}
+.file-pane th{background:#f5f6f8;font-size:13px;color:#525864}
+.file-pane :is(th,td):last-child{text-align:right}
+.file-pane table button:not(.action){padding:4px 8px;background:transparent;color:var(--wine);border:0}
+.count,.demo-note{color:#606774;font-size:14px;margin-top:16px}
+@media(max-width:1100px){
+ .practices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cabinet{grid-template-columns:220px minmax(0,1fr)}
+ .workspace{padding-inline:3%}
+ .contact-dock{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+ .legal{padding-right:66px}
+}
+@media(max-width:850px){
+ .cabinet{display:block;min-height:0}
+ .rail div{display:flex;overflow:auto;gap:6px;padding:4px}
+ .rail button{white-space:nowrap;flex:none}
+ .rail strong{margin-bottom:4px}
+ .rail{padding:14px 10px}
+ .workspace{padding:28px 4%}
+ .first-meeting,.people section{grid-template-columns:1fr;gap:14px}
+ .first-meeting h2{margin-bottom:0}
+ .reach{align-items:stretch}
+}
+@media(max-width:580px){
+ .practices{grid-template-columns:1fr;gap:6px}
+ .practices a{display:grid;grid-template-columns:32px 1fr;gap:0 14px}
+ .practices h2{margin:4px 0 10px;font-size:19px}
+ .practices p{grid-column:2}
+ .file-pane table,.file-pane tbody{display:block}
+ .file-pane tr{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid #ddd}
+ .file-pane :is(th,td){padding:4px;border:0}
+ .file-pane td:first-child{grid-column:1/-1;font-weight:600;padding-top:14px}
+ .file-pane th:nth-child(2){grid-column:2}
+ .file-pane th:last-child{display:none}
+ .file-pane form{padding:12px}
+ .workspace .action{width:auto}
+ .contact-dock span{display:none!important}
+ .legal{padding-right:0}
+}

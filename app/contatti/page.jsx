@@ -1,3 +1,4 @@
+import MapPreview from './Map';
 import Request from './Request';
 import {slugs} from '../data';
 export const metadata={title:'Contatti'};
@@ -17,6 +18,7 @@ export default async function Contacts({searchParams}){
     <h2>Palazzo Fontana</h2>
     <p>Via Nomentana 761, 00137 Roma</p>
     <p>Lunedì – venerdì<br/><strong>09:00 – 13:00 &nbsp; / &nbsp; 15:00 – 19:00</strong></p>
+    <MapPreview/>
     <a href="https://www.google.com/maps/search/?api=1&query=Via+Nomentana+761+Roma">Indicazioni stradali ↗</a>
    </div>
   </section>

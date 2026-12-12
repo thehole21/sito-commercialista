@@ -41,42 +41,44 @@ export default function Portal(){
    setMessage('Accesso non riuscito. Verifica le credenziali e il tipo di accesso.');
   }finally{setBusy(false)}
  }
- if(demoUser)return <article className="demo">
-  <small>Demo locale · Solo file di prova</small>
-  <div className="portal-head"><h1>{demoUser.direzione?'Direzione':'Buongiorno, '+demoUser.nome}</h1>
-   <button className="action" onClick={()=>setDemoUser(null)}>Cambia accesso</button>
+
+ const [selected,setSelected]=useState(customers[0].id);
+ const user=demoUser||account;
+ async function logout(){
+  if(demoUser){setDemoUser(null);return}
+  await db.auth.signOut({scope:'local'});
+  setAccount(null);setClients([]);
+ }
+ if(user)return <div className="workspace">
+  <div className="workbar">
+   <div><small>{demoUser?'Demo locale · ':'Area riservata · '}{user.direzione?'Direzione':'Cliente'}</small>
+   <h1>{user.direzione?'Gestione documenti':'Buongiorno, '+user.nome}</h1></div>
+   <button onClick={logout}>{demoUser?'Cambia profilo':'Esci'}</button>
   </div>
-  <p>I caricamenti restano nella pagina fino al ricaricamento o all’uscita dal portale.</p>
-  <Archive key={demoUser.id} db={demo} account={demoUser} clients={customers}/>
- </article>;
- if(account) return <article>
-  <div className="portal-head"><h1>{manager?'Direzione':'Buongiorno, '+account.nome}</h1>
-   <button className="action" onClick={()=>{setAccount(null);setClients([]);db.auth.signOut({scope:'local'});window.location.reload()}}>Esci</button>
-  </div>
-  <Archive db={db} account={account} clients={clients}/>
- </article>;
- return <article className="split login">
-  <div><img width="400" height="76" src="https://www.studiodigregorio.it/wordpress/wp-content/uploads/2015/05/logo-studio-di-gregorio11.png" alt="Studio Di Gregorio & Associati"/>
-   <h1>{manager?'Accesso direzione':'I tuoi documenti, in un solo posto.'}</h1>
-   <p>{manager?'Seleziona un cliente e organizza i documenti da condividere.':'Consulta le dichiarazioni, controlla i bilanci e scarica i documenti che lo studio ha preparato per te.'}</p>
-  </div>
-  <div><section className="try"><h2>Esplora la demo</h2>
-   <p>Usa un profilo fittizio senza password.</p>
-   <button className="action" onClick={()=>setDemoUser({id:"staff",direzione:true})}>Entra come direzione</button>
-   {customers.map(c=><button type="button" className="pick" key={c.id} onClick={()=>setDemoUser(c)}>Cliente · {c.nome} ↗</button>)}
-  </section>{db&&<form onSubmit={login}>
+  <Archive key={user.id} db={demoUser?demo:db} account={user} clients={demoUser?customers:clients}/>
+  {demoUser&&<p className="demo-note">Solo documenti di prova. I file restano disponibili cambiando profilo e si cancellano al ricaricamento della pagina.</p>}
+ </div>;
+ return <div className="access"><div className="access-panel">
+  <small>Studio Di Gregorio & Associati</small><h1>Area riservata</h1>
+  {db?<form onSubmit={login}>
    <div className="modes">{['Cliente','Direzione'].map((name,i)=><button type="button" disabled={busy} key={name} aria-pressed={manager===Boolean(i)} onClick={()=>{setManager(Boolean(i));setMessage('')}}>{name}</button>)}</div>
    <label>Email<input type="email" autoComplete="username" name="email" required disabled={!db}/></label>
    <label>Password<input type="password" autoComplete="current-password" name="password" required disabled={!db}/></label>
    <button className="action" disabled={busy||!db}>{busy?'Accesso in corso…':'Accedi'}</button>
    <p role="status">{db?message:'Il portale è in fase di attivazione.'}</p>
    <a href="mailto:info@studiodigregorio.it?subject=Accesso%20area%20riservata">Assistenza per l’accesso</a>
-  </form>}</div>
- </article>
+  </form>:<>
+   <p>Demo locale · Scegli il tuo profilo di prova.</p>
+   <div className="modes">{['Cliente','Direzione'].map((name,i)=><button key={name} aria-pressed={manager===Boolean(i)} onClick={()=>setManager(Boolean(i))}>{name}</button>)}</div>
+   {manager?<p>Gestisci le cartelle dei clienti e carica i documenti da condividere.</p>:
+   <label>Profilo cliente<select value={selected} onChange={e=>setSelected(e.target.value)}>{customers.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>}
+   <button className="action" onClick={()=>setDemoUser(manager?{id:'staff',direzione:true}:customers.find(c=>c.id===selected))}>{manager?'Apri gestione clienti':'Apri il mio archivio'}</button>
+  </>}
+ </div></div>
 }
 
 function Archive({db,account,clients}){
- const [id,setId]=useState(account.direzione?'':account.id);
+ const [id,setId]=useState(account.direzione?(clients[0]?.id||''):account.id);
  const [folder,setFolder]=useState('revisione');
  const [files,setFiles]=useState([]);
  const [notice,setNotice]=useState('');
@@ -105,7 +107,7 @@ function Archive({db,account,clients}){
   load();
   return ()=>{active=false};
  },[db,id,path,version]);
- function change(set,value){setFiles([]);setNotice('');set(value)}
+ function change(set,value){setQuery("");setAdding(false);if(value===folder&&set===setFolder)return;setFiles([]);setNotice('');set(value)}
  async function upload(event){
   event.preventDefault();
   const form=event.currentTarget;
@@ -121,7 +123,7 @@ function Archive({db,account,clients}){
    const name=crypto.randomUUID()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
    const {error}=await storage.upload(path+'/'+name,file,{upsert:false,contentType:file.type});
    if(error)throw error;
-   form.reset();setNotice('Documento caricato.');refresh(v=>v+1);
+   form.reset();setAdding(false);setQuery('');setNotice('Documento caricato.');refresh(v=>v+1);
   }catch{setNotice('Caricamento non riuscito. Verifica il file e la connessione.')}
   finally{setBusy(false)}
  }
@@ -136,12 +138,35 @@ function Archive({db,account,clients}){
   }catch{setNotice('Download non riuscito. Riprova.')}
   finally{setBusy(false)}
  }
- return <div className="archive">
-  {account.direzione&&<label>Cliente<select disabled={busy} value={id} onChange={e=>change(setId,e.target.value)}><option value="">Seleziona cliente</option>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
-  {id&&<><label>Cartella<select value={folder} disabled={busy} onChange={e=>change(setFolder,e.target.value)}>{Object.entries(folders).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
-  {account.direzione&&<form key={path} onSubmit={upload}><label>Documento · PDF, PNG o JPEG fino a 10 MB<input type="file" name="documento" accept=".png,.jpeg,.jpg,.pdf" required disabled={busy}/></label><button className="action" disabled={busy}>Carica in {folders[folder]}</button></form>}
-  <p role="status">{notice}</p><h2>{folders[folder]}</h2>
-  {loading?<p>Caricamento…</p>:files.length?files.map(file=><button type="button" className="document" key={file.name} disabled={busy} onClick={()=>download(file)}><span>{file.name.slice(37)}</span> {new Date(file.created_at).toLocaleDateString('it-IT')} · Scarica ↓</button>):!notice&&<p>Questa cartella è vuota.</p>}
-  </>}
+
+ const [query,setQuery]=useState('');
+ const [adding,setAdding]=useState(false);
+ const [ascending,setAscending]=useState(false);
+ const rows=files.filter(file=>file.name.slice(37).toLowerCase().includes(query.toLowerCase().trim()));
+ if(ascending)rows.reverse();
+ const current=clients.find(c=>c.id===id);
+ return <div className="cabinet">
+  <div className="rail">
+   {account.direzione&&<label>Cliente<select value={id} disabled={busy} onChange={e=>change(setId,e.target.value)}>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
+   <strong>Cartelle</strong>
+   <div>{Object.entries(folders).map(([v,n])=><button key={v} disabled={busy} aria-pressed={folder===v} onClick={()=>change(setFolder,v)}>{n}</button>)}</div>
+  </div>
+  <section className="file-pane">
+   {!id?<p>Nessun cliente registrato.</p>:<>
+   <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2>{folders[folder]}</h2></div>
+   {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{adding?'Annulla':'+ Carica documento'}</button>}</div>
+   {account.direzione&&adding&&<form key={path} onSubmit={upload}>
+    <label>Destinazione · {current?.nome} / {folders[folder]}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
+    <p>PDF, PNG o JPEG · massimo 10 MB</p><button className="action" disabled={busy}>{busy?'Caricamento…':'Conferma caricamento'}</button>
+   </form>}
+   <div className="tools"><input type="search" aria-label="Cerca nella cartella" placeholder="Cerca nella cartella…" value={query} onChange={e=>setQuery(e.target.value)}/>
+    <button disabled={busy||loading} onClick={()=>{setNotice('');refresh(v=>v+1)}}>Aggiorna</button></div>
+   <p role="status">{notice}</p>
+   <table><thead><tr><th>Documento</th><th><button onClick={()=>setAscending(!ascending)}>Data {ascending?'↑':'↓'}</button></th><th>Azioni</th></tr></thead>
+    <tbody>{rows.map(file=><tr key={file.name}><td>{file.name.slice(37)}</td><td>{new Date(file.created_at).toLocaleDateString('it-IT')}</td><td><button disabled={busy} aria-label={'Scarica '+file.name.slice(37)} onClick={()=>download(file)}>Scarica</button></td></tr>)}</tbody>
+   </table>
+   <p className="count">{loading?'Caricamento…':rows.length?rows.length===1?'1 documento':rows.length+' documenti':query?'Nessun risultato':'Nessun documento disponibile'}</p>
+   </>}
+  </section>
  </div>
 }
