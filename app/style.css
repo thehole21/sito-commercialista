@@ -600,3 +600,68 @@ body:has(.workspace,.contact-page,.access) .contact-dock{display:none}
    }
  }
 }
+
+/* La posizione nella pagina determina il progresso, anche risalendo. */
+@keyframes hero-lettering {
+  from { translate: 0 0; }
+  to { translate: 0 var(--drift); }
+}
+@keyframes editorial-heading {
+  from { translate: 0 22px; opacity: .52; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes editorial-copy {
+  from { translate: 0 15px; opacity: .58; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes ink-sweep {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+    .front { view-timeline: --home-exit block; }
+    .front-copy h1 {
+      --drift: -1.7svh;
+      animation: rise-type .5s ease-out 65ms backwards, hero-lettering auto linear both;
+      animation-timeline: auto, --home-exit;
+      animation-range: normal, exit 0% exit 62%;
+    }
+    .front-copy h1 em {
+      --drift: -.15em;
+      animation: rise-type .5s ease-out 145ms backwards, hero-lettering auto linear both;
+      animation-timeline: auto, --home-exit;
+      animation-range: normal, exit 0% exit 65%;
+    }
+    :is(.first-meeting,.roster,.firm-life,.practices,.shelf,.policy,.split,.visit,.address) h2,
+    .team-grid h3,.firm-life h3 {
+      animation: editorial-heading auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 25%;
+    }
+    .first-meeting p,.firm-life p,.team-grid p:not(.role),.practices p,
+    .shelf a span,.policy p,.split:not(.login) p,.opening {
+      animation: editorial-copy auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 21%;
+    }
+    .first-meeting p+p,.team-grid section:nth-child(2) h3 {
+      animation-range: entry 0% cover 27%;
+    }
+    .team-grid section:nth-child(3) h3 { animation-range: entry 0% cover 30%; }
+    @supports (background-clip: text) {
+      .first-meeting h2,.roster>h2,.firm-life h2 {
+        background-image: linear-gradient(105deg,var(--wine) 42%,var(--ink) 58%);
+        background-size: 250% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: editorial-heading auto linear both, ink-sweep auto linear both;
+        animation-timeline: view(block), view(block);
+        animation-range: entry 0% cover 25%, cover 18% cover 55%;
+      }
+    }
+  }
+}
+@media print, (forced-colors: active) {
+  .first-meeting h2,.roster>h2,.firm-life h2 { background:none; color:inherit; }
+}
