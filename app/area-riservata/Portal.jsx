@@ -1,5 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
+import {customers,createDemo} from './demo';
 import {createClient} from '@supabase/supabase-js';
 
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -12,6 +13,8 @@ const folders={
 
 export default function Portal(){
  const [db]=useState(()=>url&&key?createClient(url,key,{auth:{persistSession:false,detectSessionInUrl:false}}):null);
+ const [demo]=useState(createDemo);
+ const [demoUser,setDemoUser]=useState(null);
  const [manager,setManager]=useState(false);
  const [account,setAccount]=useState(null);
  const [clients,setClients]=useState([]);
@@ -38,6 +41,14 @@ export default function Portal(){
    setMessage('Accesso non riuscito. Verifica le credenziali e il tipo di accesso.');
   }finally{setBusy(false)}
  }
+ if(demoUser)return <article className="demo">
+  <small>Demo locale · Solo file di prova</small>
+  <div className="portal-head"><h1>{demoUser.direzione?'Direzione':'Buongiorno, '+demoUser.nome}</h1>
+   <button className="action" onClick={()=>setDemoUser(null)}>Cambia accesso</button>
+  </div>
+  <p>I caricamenti restano nella pagina fino al ricaricamento o all’uscita dal portale.</p>
+  <Archive key={demoUser.id} db={demo} account={demoUser} clients={customers}/>
+ </article>;
  if(account) return <article>
   <div className="portal-head"><h1>{manager?'Direzione':'Buongiorno, '+account.nome}</h1>
    <button className="action" onClick={()=>{setAccount(null);setClients([]);db.auth.signOut({scope:'local'});window.location.reload()}}>Esci</button>
@@ -49,14 +60,18 @@ export default function Portal(){
    <h1>{manager?'Accesso direzione':'I tuoi documenti, in un solo posto.'}</h1>
    <p>{manager?'Seleziona un cliente e organizza i documenti da condividere.':'Consulta le dichiarazioni, controlla i bilanci e scarica i documenti che lo studio ha preparato per te.'}</p>
   </div>
-  <form onSubmit={login}>
+  <div><section className="try"><h2>Esplora la demo</h2>
+   <p>Usa un profilo fittizio senza password.</p>
+   <button className="action" onClick={()=>setDemoUser({id:"staff",direzione:true})}>Entra come direzione</button>
+   {customers.map(c=><button type="button" className="pick" key={c.id} onClick={()=>setDemoUser(c)}>Cliente · {c.nome} ↗</button>)}
+  </section>{db&&<form onSubmit={login}>
    <div className="modes">{['Cliente','Direzione'].map((name,i)=><button type="button" disabled={busy} key={name} aria-pressed={manager===Boolean(i)} onClick={()=>{setManager(Boolean(i));setMessage('')}}>{name}</button>)}</div>
    <label>Email<input type="email" autoComplete="username" name="email" required disabled={!db}/></label>
    <label>Password<input type="password" autoComplete="current-password" name="password" required disabled={!db}/></label>
    <button className="action" disabled={busy||!db}>{busy?'Accesso in corso…':'Accedi'}</button>
    <p role="status">{db?message:'Il portale è in fase di attivazione.'}</p>
    <a href="mailto:info@studiodigregorio.it?subject=Accesso%20area%20riservata">Assistenza per l’accesso</a>
-  </form>
+  </form>}</div>
  </article>
 }
 
