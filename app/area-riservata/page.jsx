@@ -1,0 +1,2 @@
+export const metadata={title:'Area riservata'};
+export default function AreaRiservata(){return <article className="reserved"><h1>Area riservata</h1><p>Lo spazio dedicato ai clienti dello studio è in preparazione.</p><p>Per documenti e pratiche in corso puoi rivolgerti alla segreteria.</p><a href="mailto:info@studiodigregorio.it">Scrivi alla segreteria</a></article>}
