@@ -1,5 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
+import Scanner from './Scanner';
 import {customers,createDemo} from './demo';
 import {createClient} from '@supabase/supabase-js';
 
@@ -133,7 +134,9 @@ function Archive({db,account,clients}){
  async function upload(event){
   event.preventDefault();
   const form=event.currentTarget;
-  const file=form.elements.documento.files[0];
+  return saveFile(form.elements.documento.files[0],form);
+ }
+ async function saveFile(file,form){
   setBusy(true);
   try{
    const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
@@ -145,7 +148,7 @@ function Archive({db,account,clients}){
    const name=crypto.randomUUID()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
    const {error}=await storage.upload(path+'/'+name,file,{upsert:false,contentType:file.type});
    if(error)throw error;
-   form.reset();setAdding(false);setQuery('');setNotice('Documento caricato.');refresh(v=>v+1);
+   form?.reset();setAdding(false);setQuery('');setNotice('Documento caricato.');refresh(v=>v+1);return true;
   }catch{setNotice('Caricamento non riuscito. Verifica il file e la connessione.')}
   finally{setBusy(false)}
  }
@@ -170,6 +173,7 @@ function Archive({db,account,clients}){
  return <div className="cabinet">
   <div className="rail">
    {account.direzione&&<label>Cliente<select value={id} disabled={busy} onChange={e=>change(setId,e.target.value)}>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
+   <label className="folder-select">Cartella<select value={folder} disabled={busy} onChange={e=>change(setFolder,e.target.value)}>{Object.entries(folders).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
    <strong>Cartelle</strong>
    <div>{Object.entries(folders).map(([v,n])=><button key={v} disabled={busy} aria-pressed={folder===v} onClick={()=>change(setFolder,v)}>{n}</button>)}</div>
   </div>
@@ -178,6 +182,7 @@ function Archive({db,account,clients}){
    <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2 key={path}>{folders[folder]}</h2></div>
    {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{adding?'Annulla':'+ Carica documento'}</button>}</div>
    {account.direzione&&adding&&<form key={path} onSubmit={upload}>
+    <Scanner destination={current?.nome+" · "+current?.codice+" / "+folders[folder]} save={saveFile} busy={busy}/>
     <label>Destinazione · {current?.nome} / {folders[folder]}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
     <p>PDF, PNG o JPEG · massimo 10 MB</p><button className="action" disabled={busy}>{busy?'Caricamento…':'Conferma caricamento'}</button>
    </form>}

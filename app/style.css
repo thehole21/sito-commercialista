@@ -693,3 +693,58 @@ main .access {padding:0 0 42px;display:block}
 .access .gateway{margin:auto;width:min(1040px,90%)}
 main:has(.resources){background:#f5f5f7}
 main .resources{padding-bottom:24px}
+
+/* Archivio e acquisizione documenti */
+.rail .folder-select,.scan input[hidden]{display:none}
+.workspace,.credentials,.file-head>div,.workbar>div,.file-pane form,.file-pane label,.credentials label,.tools input{min-width:0;overflow-wrap:anywhere}
+:is(.workspace,.credentials) :is(select,input){width:100%;max-width:100%;min-width:0;font-size:16px;text-overflow:ellipsis}
+.rail select{display:block;color:#22262d;background:white;margin-top:6px;min-height:46px}
+.file-pane form,.credentials form{grid-template-columns:minmax(0,1fr)}
+.workspace button.scan-open{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--wine);width:100%;border-color:currentColor;margin-bottom:16px}
+body:has(.scan[open]){overflow:hidden}
+dialog.scan{margin:auto;padding:clamp(16px,4vw,28px);width:min(94vw,540px);max-width:96vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;color:#24262d;background:white;box-shadow:0 20px 70px #0003}
+.scan::backdrop{background:#12141bd1}
+.scan header,.scan-buttons,.scan li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scan header{justify-content:space-between;font-size:20px}
+.scan p{margin:12px 0;font-size:15px;line-height:1.45}
+.scan ol{list-style:none;padding:0;margin:16px 0;max-height:36dvh;overflow:auto}
+.scan li{padding:10px 0;border-top:1px solid #ddd;font-size:14px}
+.scan img{width:64px;height:86px;object-fit:contain;background:#f4f4f6}
+.scan li .scan-buttons{margin-top:5px;gap:4px}
+.workspace .scan li button:not(.action){padding:6px 10px;min-width:44px}
+.scan .action{width:100%;justify-content:center}
+.scan button:disabled{opacity:.5;cursor:default}
+@media(max-width:950px){
+ .workspace .cabinet{display:block;min-height:0}
+ .cabinet .rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;padding:16px}
+ .cabinet .rail label{display:block;margin:0;min-width:0}
+ .cabinet .rail :is(strong,div){display:none}
+ .tools input{flex:1}
+ main :is(input,textarea,select){min-width:0;max-width:100%;font-size:16px}
+ main :is(.team-grid,.shelf,.practices,.office-lines,.firm-intro,form)>*{min-width:0;overflow-wrap:anywhere}
+ main :is(iframe,video){max-width:100%}
+}
+@media(max-width:640px){
+ .workspace{padding:20px 3% 36px}
+ .workspace .workbar{gap:10px;margin-bottom:14px}
+ .workbar h1,.file-pane h2{font-size:22px;line-height:1.18}
+ .file-pane{padding:16px}
+ .file-head{gap:12px}
+ .file-pane .action{width:100%;justify-content:center;white-space:normal;padding:12px}
+ .file-pane input[type=file]{padding:8px 0;overflow:hidden}
+ .file-pane input::file-selector-button{display:block;margin-bottom:8px;min-height:44px}
+ .tools{margin-top:16px}
+ .tools input{padding-inline:10px}
+ .file-pane table,.file-pane thead,.file-pane tbody{display:block}
+ .file-pane tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #ddd}
+ .file-pane :is(th,td){min-width:0;border:0;padding:4px}
+ .file-pane th:last-child{display:none}
+ .file-pane td:first-child{grid-column:1/-1;font-weight:600;padding-top:14px}
+ .file-pane td:nth-child(2){font-size:13px;color:#606670}
+ .access .gateway{width:94%;grid-template-columns:minmax(0,1fr)}
+ .credentials{padding:18px}
+ .switch-role button{min-width:0;padding:4px}
+ .front-copy .hero-actions>a{max-width:100%;white-space:normal}
+ main :is(.team-grid,.shelf,.practices){grid-template-columns:minmax(0,1fr)}
+ main :is(.office-lines,.team-grid,.policy) a{overflow-wrap:anywhere}
+}
