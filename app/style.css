@@ -748,3 +748,97 @@ dialog.scan{margin:auto;padding:clamp(16px,4vw,28px);width:min(94vw,540px);max-w
  main :is(.team-grid,.shelf,.practices){grid-template-columns:minmax(0,1fr)}
  main :is(.office-lines,.team-grid,.policy) a{overflow-wrap:anywhere}
 }
+
+/* Misure condivise per pagine, schede e moduli */
+:root{--width:min(90%,1220px)}
+.bar,.foot,.legal{gap:clamp(14px,2vw,28px)}
+.bar>a,.sheet-head>a{min-width:0}
+.bar img,.footer-logo,.sheet-head img{max-width:100%;height:auto}
+.bar .desktop-links a{white-space:nowrap;flex:none}
+.sheet nav a{gap:14px}
+#mobile-nav{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+main :is(h1,h2,h3,p,a,label,small,strong),.foot,.legal{overflow-wrap:break-word}
+main :is(p,li){text-wrap:pretty}
+main :is(h1,h2,h3) em{white-space:normal}
+main :is(.first-meeting,.firm-intro,.firm-life,.team-grid,.practices,.shelf,.split,.contact-layout,.gateway,.address,.workbar,.file-head,.tools,.pair)>*{min-width:0}
+main :is(.team-grid,.office-lines,.policy,.address,.file-pane,.workbar,.credentials) :is(a,small,label,td,h1,h2){overflow-wrap:anywhere}
+main :is(form,label,input,textarea,select,.action){min-width:0;max-width:100%}
+main :is(input,textarea,select){text-overflow:ellipsis}
+main .action{text-align:center;white-space:normal;text-wrap:balance}
+main .front-copy h1{font-size:clamp(28px, min(9vw, 5vw + 16px),78px)}
+.front-copy .hero-actions a{justify-content:center;flex:none}
+.firm-intro h2{font-size:clamp(34px,4.6vw,65px)}
+.firm .team-grid{column-gap:clamp(20px,3vw,42px)}
+main .practices{grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));column-gap:24px}
+main .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:4px 24px}
+.related a{line-height:1.35;min-height:44px}
+main .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.shelf section{max-width:none}
+.shelf a,.shelf h2{margin-inline:clamp(16px,2vw,24px)}
+.shelf a{display:grid;gap:4px;line-height:1.4}
+.shelf a strong{line-height:1.25}
+.policy :is(p,ul,h2),.detail-page .opening{max-width:72ch}
+.contact-layout #richiesta .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:0 16px}
+.contact-layout #richiesta{scroll-margin-top:96px}
+.foot{display:grid;grid-template-columns:1fr 1fr 1.12fr;width:var(--width)}
+.foot>div+div{padding-left:clamp(18px,2.4vw,36px)}
+.foot>div{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.legal{width:var(--width);row-gap:0}
+body:has(.workspace,.contact-page,.access) .legal{padding-right:0}
+.workspace .archive-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px;background:#e4e6eb;max-width:1350px;margin:0 auto 18px}
+.workspace .archive-switch button:not(.action){border:0;background:transparent;font-weight:600;line-height:1.25;padding:11px 8px;text-wrap:balance}
+.workspace .archive-switch button[aria-pressed=true]:not(.action){background:white;color:var(--wine);box-shadow:0 1px 5px #17202e16}
+.archive-note{max-width:1350px;margin:0 auto 16px;font-size:15px;color:#444953}
+.workspace .rail label,.credentials label,.file-pane label{grid-template-columns:minmax(0,1fr)}
+.workspace .rail button{white-space:normal;overflow-wrap:break-word}
+.file-pane form,.file-pane .scan{overflow-wrap:anywhere}
+.file-pane .scan header{position:static;backdrop-filter:none}
+.file-pane .scan input[hidden]{display:none}
+.file-pane .scan li>div{flex:1;min-width:min(100%,160px)}
+.file-pane :is(th,td):nth-child(2){white-space:nowrap}
+@media(min-width:641px){
+ .file-pane table{table-layout:fixed}
+ .file-pane th:nth-child(2){width:118px}
+ .file-pane th:last-child{width:100px}
+}
+@media(max-width:980px){
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .foot>div:nth-child(2){padding-left:0}
+ .foot>div:first-child{grid-column:1/-1}
+ .firm-intro h2 em{display:inline}
+}
+@media(max-width:840px){
+ main .shelf{grid-template-columns:minmax(0,1fr)}
+ .shelf section{display:grid;grid-template-columns:32% minmax(0,1fr);padding:0 0 14px;position:relative}
+ .shelf section>*{grid-column:2}
+ .shelf section img{position:absolute;inset:0 auto 0 0;width:32%;height:100%;grid-column:auto}
+ .shelf h2{margin-block:18px 10px}
+ .legal{padding-right:76px}
+}
+@media(max-width:700px){
+ .foot{grid-template-columns:minmax(0,1fr)}
+ .foot>div+div{padding-left:0}
+ .legal{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .firm .team-grid section{display:flex;flex-direction:column;gap:0}
+ .firm .team-grid a{padding-block:8px}
+ .contact-layout #richiesta{padding:clamp(16px,4vw,26px)}
+ .contact-layout #richiesta .pair{grid-template-columns:minmax(0,1fr)}
+ main .practices{grid-template-columns:minmax(0,1fr);row-gap:12px}
+ .file-pane .tools button:not(.action){padding-inline:9px}
+}
+@media(max-width:580px){
+ .shelf section{display:block}
+ .shelf section img{position:static;width:100%;height:clamp(135px,40vw,200px)}
+ .practices a{grid-template-columns:32px minmax(0,1fr)}
+ .detail-page aside{padding:18px}
+ .workspace .archive-switch button:not(.action){font-size:14px}
+ .file-pane .scan li button:not(.action){padding-inline:8px}
+}
+@media(max-width:410px){
+ .front-copy .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ .front-copy .hero-actions a{width:100%}
+ .workbar>div,.workbar>button{width:100%}
+ .file-pane .tools{display:grid;grid-template-columns:minmax(0,1fr)}
+ .credentials .action,.file-pane .action{padding-inline:10px}
+ .workspace .archive-switch button:not(.action){padding-inline:4px}
+}

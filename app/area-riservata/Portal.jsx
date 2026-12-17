@@ -6,7 +6,12 @@ import {createClient} from '@supabase/supabase-js';
 
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const folders={
+const studioFolders={
+ amministrazione:'Amministrazione', contratti:'Contratti e incarichi',
+ fatture:'Fatture e spese', personale:'Personale dello studio',
+ verbali:'Verbali e delibere', procedure:'Modelli e procedure', altro:'Altri documenti'
+};
+const clientFolders={
  revisione:'Revisione contabile', redditi:'Dichiarazioni dei redditi',
  bilanci:'Bilanci', versamenti:'F24 e versamenti', iva:'IVA',
  personale:'Personale e paghe', societa:'Atti societari', altro:'Altri documenti'
@@ -90,7 +95,7 @@ export default function Portal(){
        {customers.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
       </select></label>}
      <button className="action" disabled={busy}>
-      {busy?'Accesso in corso…':manager?'Apri gestione clienti':'Accedi all’archivio'} <span aria-hidden="true">→</span>
+      {busy?'Accesso in corso…':manager?'Accedi alla direzione':'Accedi all’archivio'} <span aria-hidden="true">→</span>
      </button>
      <div role="status">{message}</div>
     </form>
@@ -101,13 +106,17 @@ export default function Portal(){
  </div>;
 }
 function Archive({db,account,clients}){
- const [id,setId]=useState(account.direzione?(clients[0]?.id||''):account.id);
+ const [internal,setInternal]=useState(false);
+ const studio=account.direzione && internal;
+ const folders=studio?studioFolders:clientFolders;
+ const [clientId,setId]=useState(account.direzione?(clients[0]?.id||''):account.id);
  const [folder,setFolder]=useState('revisione');
  const [files,setFiles]=useState([]);
  const [notice,setNotice]=useState('');
  const [version,refresh]=useState(0);
  const [busy,setBusy]=useState(false);
  const [loading,setLoading]=useState(false);
+ const id=studio?'studio':clientId;
  const path=id+'/'+folder;
  const storage=db.storage.from('documenti');
  useEffect(()=>{
@@ -137,6 +146,7 @@ function Archive({db,account,clients}){
   return saveFile(form.elements.documento.files[0],form);
  }
  async function saveFile(file,form){
+  if(!account.direzione||!id||!Object.hasOwn(folders,folder))return false;
   setBusy(true);
   try{
    const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
@@ -169,10 +179,23 @@ function Archive({db,account,clients}){
  const [ascending,setAscending]=useState(false);
  const rows=files.filter(file=>file.name.slice(37).toLowerCase().includes(query.toLowerCase().trim()));
  if(ascending)rows.reverse();
- const current=clients.find(c=>c.id===id);
- return <div className="cabinet">
+ const current=studio?{nome:'Archivio dello studio'}:clients.find(c=>c.id===id);
+ const destination=[current?.nome,current?.codice].filter(Boolean).join(' · ')+' / '+folders[folder];
+ function switchArchive(next){
+  if(!account.direzione||busy||next===studio)return;
+  setInternal(next);
+  setFolder(next?'amministrazione':'revisione');
+  setFiles([]);setAdding(false);setNotice('');setQuery('');setAscending(false);
+ }
+ return <>
+  {account.direzione&&<div className="archive-switch" role="group" aria-label="Sezione della direzione">
+   <button type="button" disabled={busy} aria-pressed={!studio} onClick={()=>switchArchive(false)}>Documenti clienti</button>
+   <button type="button" disabled={busy} aria-pressed={studio} onClick={()=>switchArchive(true)}>Archivio dello studio</button>
+  </div>}
+  {studio&&<p className="archive-note">Solo la direzione può consultare e caricare i documenti di questo archivio.</p>}
+  <div className="cabinet">
   <div className="rail">
-   {account.direzione&&<label>Cliente<select value={id} disabled={busy} onChange={e=>change(setId,e.target.value)}>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
+   {account.direzione&&!studio&&<label>Cliente<select value={id} disabled={busy} onChange={e=>change(setId,e.target.value)}>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
    <label className="folder-select">Cartella<select value={folder} disabled={busy} onChange={e=>change(setFolder,e.target.value)}>{Object.entries(folders).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
    <strong>Cartelle</strong>
    <div>{Object.entries(folders).map(([v,n])=><button key={v} disabled={busy} aria-pressed={folder===v} onClick={()=>change(setFolder,v)}>{n}</button>)}</div>
@@ -182,8 +205,8 @@ function Archive({db,account,clients}){
    <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2 key={path}>{folders[folder]}</h2></div>
    {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{adding?'Annulla':'+ Carica documento'}</button>}</div>
    {account.direzione&&adding&&<form key={path} onSubmit={upload}>
-    <Scanner destination={current?.nome+" · "+current?.codice+" / "+folders[folder]} save={saveFile} busy={busy}/>
-    <label>Destinazione · {current?.nome} / {folders[folder]}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
+    <Scanner destination={destination} save={saveFile} busy={busy}/>
+    <label>Destinazione · {destination}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
     <p>PDF, PNG o JPEG · massimo 10 MB</p><button className="action" disabled={busy}>{busy?'Caricamento…':'Conferma caricamento'}</button>
    </form>}
    <div className="tools"><input type="search" aria-label="Cerca nella cartella" placeholder="Cerca nella cartella…" value={query} onChange={e=>setQuery(e.target.value)}/>
@@ -195,5 +218,5 @@ function Archive({db,account,clients}){
    <p className="count">{loading?'Caricamento…':rows.length?rows.length===1?'1 documento':rows.length+' documenti':query?'Nessun risultato':'Nessun documento disponibile'}</p>
    </>}
   </section>
- </div>
+ </div></>
 }

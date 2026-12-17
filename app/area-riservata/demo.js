@@ -32,6 +32,9 @@ export function createDemo(){
    add(customer.id+'/'+folder+'/'+'0'.repeat(36)+'_'+title+' - '+customer.codice+'.pdf',samplePdf(title,customer.nome),'2026-10-12T10:00:00Z');
   }
  }
+ for(const [folder,title] of Object.entries({amministrazione:'Riepilogo amministrativo',contratti:'Contratto di fornitura',fatture:'Spese di sede',personale:'Piano ferie',verbali:'Riunione di studio',procedure:'Procedura di archiviazione'})){
+  add('studio/'+folder+'/'+'0'.repeat(36)+'_'+title+'.pdf',samplePdf(title,'Studio Di Gregorio'),'2026-10-12T10:00:00Z');
+ }
  const bucket={
   async list(path,{offset,limit}){
    const data=Array.from(files).filter(([key])=>key.startsWith(path+'/')).reverse().slice(offset,offset+limit).map(([,file])=>file);
