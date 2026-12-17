@@ -4,6 +4,18 @@ import Scanner from './Scanner';
 import {customers,createDemo} from './demo';
 import {createClient} from '@supabase/supabase-js';
 
+const icons={
+ folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ refresh:'M20 10a8 8 0 1 0-1 6 M20 4v6h-6',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ exit:'M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5',
+ upload:'M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4'
+};
+function Icon({name}){
+ return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]}/></svg>
+}
+
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const studioFolders={
@@ -59,7 +71,7 @@ export default function Portal(){
   <div className="workbar">
    <div><small>{demoUser?'Demo locale · ':'Area riservata · '}{user.direzione?'Direzione':'Cliente'}</small>
    <h1>{user.direzione?'Gestione documenti':'Buongiorno, '+user.nome}</h1></div>
-   <button onClick={logout}>{demoUser?'Cambia profilo':'Esci'}</button>
+   <button onClick={logout}><Icon name="exit"/>{demoUser?'Cambia profilo':'Esci'}</button>
   </div>
   <Archive key={user.id} db={demoUser?demo:db} account={user} clients={demoUser?customers:clients}/>
   {demoUser&&<p className="demo-note">Solo documenti di prova. I file restano disponibili cambiando profilo e si cancellano al ricaricamento della pagina.</p>}
@@ -116,13 +128,14 @@ function Archive({db,account,clients}){
  const [version,refresh]=useState(0);
  const [busy,setBusy]=useState(false);
  const [loading,setLoading]=useState(false);
+ const [updated,setUpdated]=useState('');
  const id=studio?'studio':clientId;
  const path=id+'/'+folder;
  const storage=db.storage.from('documenti');
  useEffect(()=>{
   if(!id)return;
   let active=true;
-  setLoading(true);
+  setLoading(true);setUpdated('');
   async function load(){
    const all=[];
    try{
@@ -132,7 +145,10 @@ function Archive({db,account,clients}){
      all.push(...data);
      if(data.length<100)break;
     }
-    if(active)setFiles(all);
+    if(active){
+     setFiles(all);
+     setUpdated(new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+    }
    }catch{if(active)setNotice('Archivio non disponibile. Riprova.')}
    finally{if(active)setLoading(false)}
   }
@@ -198,24 +214,41 @@ function Archive({db,account,clients}){
    {account.direzione&&!studio&&<label>Cliente<select value={id} disabled={busy} onChange={e=>change(setId,e.target.value)}>{clients.map(c=><option key={c.id} value={c.id}>{c.nome} · {c.codice}</option>)}</select></label>}
    <label className="folder-select">Cartella<select value={folder} disabled={busy} onChange={e=>change(setFolder,e.target.value)}>{Object.entries(folders).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
    <strong>Cartelle</strong>
-   <div>{Object.entries(folders).map(([v,n])=><button key={v} disabled={busy} aria-pressed={folder===v} onClick={()=>change(setFolder,v)}>{n}</button>)}</div>
+   <div>{Object.entries(folders).map(([v,n])=><button key={v} disabled={busy} aria-pressed={folder===v} onClick={()=>change(setFolder,v)}><Icon name="folder"/>{n}</button>)}</div>
   </div>
   <section className="file-pane">
    {!id?<p>Nessun cliente registrato.</p>:<>
-   <div className="file-head"><div><small>{current?.nome||account.nome}</small><h2 key={path}>{folders[folder]}</h2></div>
-   {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{adding?'Annulla':'+ Carica documento'}</button>}</div>
+   <div className="file-head"><div><small>{studio?'Archivio dello studio':account.direzione?[current?.nome,current?.codice].filter(Boolean).join(' · '):'I miei documenti'}</small><h2 key={path}>{folders[folder]}</h2></div>
+   {account.direzione&&<button className="action" aria-expanded={adding} disabled={busy} onClick={()=>setAdding(!adding)}>{!adding&&<Icon name="upload"/>}{adding?'Annulla':'Carica documento'}</button>}</div>
    {account.direzione&&adding&&<form key={path} onSubmit={upload}>
     <Scanner destination={destination} save={saveFile} busy={busy}/>
     <label>Destinazione · {destination}<input name="documento" type="file" accept=".pdf,.png,.jpeg,.jpg" required disabled={busy}/></label>
     <p>PDF, PNG o JPEG · massimo 10 MB</p><button className="action" disabled={busy}>{busy?'Caricamento…':'Conferma caricamento'}</button>
    </form>}
-   <div className="tools"><input type="search" aria-label="Cerca nella cartella" placeholder="Cerca nella cartella…" value={query} onChange={e=>setQuery(e.target.value)}/>
-    <button disabled={busy||loading} onClick={()=>{setNotice('');refresh(v=>v+1)}}>Aggiorna</button></div>
-   <p role="status">{notice}</p>
-   <table><thead><tr><th>Documento</th><th><button onClick={()=>setAscending(!ascending)}>Data {ascending?'↑':'↓'}</button></th><th>Azioni</th></tr></thead>
-    <tbody>{rows.map(file=><tr key={file.name}><td>{file.name.slice(37)}</td><td>{new Date(file.created_at).toLocaleDateString('it-IT')}</td><td><button disabled={busy} aria-label={'Scarica '+file.name.slice(37)} onClick={()=>download(file)}>Scarica</button></td></tr>)}</tbody>
-   </table>
-   <p className="count">{loading?'Caricamento…':rows.length?rows.length===1?'1 documento':rows.length+' documenti':query?'Nessun risultato':'Nessun documento disponibile'}</p>
+   <div className="tools">
+    <div className="doc-search"><Icon name="search"/><input type="search" aria-label="Cerca nella cartella" placeholder="Cerca per nome" value={query} onChange={e=>setQuery(e.target.value)}/></div>
+    <button className="doc-refresh" type="button" aria-label="Aggiorna elenco documenti" title="Aggiorna elenco documenti" aria-busy={loading} disabled={busy||loading} onClick={()=>{setNotice('');refresh(v=>v+1)}}><Icon name="refresh"/><span>Aggiorna</span></button>
+   </div>
+   <div className="doc-summary" role="status">
+    <span>{loading?'Aggiornamento…':query.trim()?rows.length+' di '+files.length+' documenti':files.length===1?'1 documento':files.length+' documenti'}</span>
+    {updated&&!loading&&<span>Aggiornato alle {updated}</span>}
+   </div>
+   {notice&&<p className="doc-notice" role="status">{notice}</p>}
+   {rows.length>0?<table aria-label={folders[folder]} aria-busy={loading}>
+    <thead><tr><th>Documento</th><th aria-sort={ascending?'ascending':'descending'}><button onClick={()=>setAscending(!ascending)}>Data {ascending?'↑':'↓'}</button></th><th>Azioni</th></tr></thead>
+    <tbody>{rows.map(file=>{
+     const name=file.name.slice(37);
+     const ext=name.split('.').pop().toLowerCase();
+     return <tr key={file.name}>
+      <td><div className="doc-name"><span className="doc-type" data-pdf={ext==='pdf'} aria-hidden="true">{ext==='jpeg'?'jpg':ext.slice(0,3)}</span><span>{name}</span></div></td>
+      <td>{new Date(file.created_at).toLocaleDateString('it-IT')}</td>
+      <td><button className="doc-download" disabled={busy} aria-label={'Scarica '+name} onClick={()=>download(file)}><Icon name="download"/>Scarica</button></td>
+     </tr>
+    })}</tbody>
+   </table>:!loading&&updated&&<div className="doc-empty"><Icon name="folder"/>
+    <strong>{query.trim()?'Nessun risultato':'Cartella vuota'}</strong>
+    {query.trim()?<button onClick={()=>setQuery('')}>Mostra tutti i documenti</button>:<span>{account.direzione?'Usa “Carica documento” per aggiungere il primo file.':'Qui troverai i documenti condivisi dallo studio.'}</span>}
+   </div>}
    </>}
   </section>
  </div></>

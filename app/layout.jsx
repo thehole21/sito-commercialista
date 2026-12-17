@@ -5,6 +5,8 @@ import './style.css';
 const logo='https://www.studiodigregorio.it/wordpress/wp-content/uploads/2015/05/logo-studio-di-gregorio11.png';
 const favicon = 'https://www.studiodigregorio.it/wordpress/wp-content/uploads/2022/04/cropped-favicon-';
 export const metadata={
+  openGraph:{type:'website',locale:'it_IT',siteName:'Studio Di Gregorio & Associati',title:'Studio Di Gregorio & Associati | Roma',description:'Dal 1988, consulenza fiscale, societaria e del lavoro a Roma.'},
+  twitter:{card:'summary_large_image'},
   icons: {
     icon: [
       {url: favicon + '32x32.png', sizes: '32x32', type: 'image/png'},

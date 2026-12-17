@@ -842,3 +842,63 @@ body:has(.workspace,.contact-page,.access) .legal{padding-right:0}
  .credentials .action,.file-pane .action{padding-inline:10px}
  .workspace .archive-switch button:not(.action){padding-inline:4px}
 }
+
+/* Archivio condiviso da cliente e direzione */
+.workspace{--line:#e6e2e3;--muted:#6b6265;background:#f7f6f6;color:#282325;padding-block:clamp(22px,3vw,46px) 56px}
+.workspace :is(.workbar,.archive-switch,.archive-note,.cabinet,.demo-note){max-width:1220px}
+.workspace .workbar h1{font:400 clamp(26px,3vw,40px)/1.14 Georgia,serif;letter-spacing:-.04em}
+.workspace :is(.workbar,.file-head) small{font-size:13px;font-weight:600;color:var(--wine)}
+.workspace .archive-switch{background:#eae7e8;margin-bottom:20px}
+.workspace .cabinet{border-color:var(--line);border-radius:20px;box-shadow:0 12px 36px #34212809}
+.workspace .rail{background:#fcfbfb;color:#31292c;border-right:1px solid var(--line)}
+.workspace .rail :is(label,strong){color:var(--muted);font-size:13px}
+.workspace .rail strong{letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin:18px 12px 10px}
+.workspace .rail select{border-color:#dcd6d8;color:#30292b}
+.workspace .cabinet .rail button:not(.action){display:flex;align-items:center;gap:10px;padding:12px;color:#50474a;border-radius:10px;line-height:1.35}
+.workspace svg{flex:none}
+.workspace .cabinet .rail button:not(.action):hover{background:#f3eff0;box-shadow:none}
+.workspace .cabinet .rail button[aria-pressed=true]:not(.action){background:#f5e8eb;color:#802039;box-shadow:none;font-weight:650}
+.workspace :is(.workbar>button,.file-head .action,.doc-download,.doc-refresh){display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.workspace .file-head h2{font-size:clamp(21px,2vw,28px);font-weight:600;letter-spacing:-.035em}
+.workspace .file-pane .tools{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px;align-items:center;margin-top:24px}
+.doc-search{position:relative;min-width:0}
+.doc-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.workspace .tools .doc-search input,.workspace .file-pane .tools button.doc-refresh{margin:0;height:46px;min-height:46px;border:1px solid #dcd6d8;border-radius:11px;line-height:1.2}
+.workspace .tools .doc-search input{appearance:none;display:block;max-width:none;padding:0 12px 0 42px;background:#fcfbfb}
+.workspace .file-pane .tools button.doc-refresh{padding:0 16px;color:#48383d}
+.workspace .file-pane .tools button.doc-refresh:hover{background:#f7edef;color:var(--wine)}
+.doc-summary{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:14px 0;font-variant-numeric:tabular-nums}
+.doc-notice,.workspace .file-pane form{background:#faf7f8;border:1px solid var(--line);border-radius:14px;padding:16px}
+.workspace .file-pane th{background:#f7f5f6;color:#62585c}
+.workspace .file-pane :is(th,td){border-color:var(--line);padding-inline:10px}
+.workspace .file-pane th:last-child{width:120px}
+.workspace .file-pane td:nth-child(2){font-size:14px;color:var(--muted)}
+.doc-name{display:flex;align-items:center;gap:12px;font-weight:550;line-height:1.35}
+.doc-name>span:last-child{min-width:0;overflow-wrap:anywhere}
+.doc-type{display:grid;place-items:center;flex:none;width:38px;height:44px;background:#efedee;color:#54494e;font:650 11px system-ui;text-transform:uppercase;border-radius:7px}
+.doc-type[data-pdf=true]{background:#faedf0;color:#88233a}
+.workspace .file-pane table button.doc-download{padding-inline:6px;font-weight:600}
+.workspace .file-pane table button.doc-download:hover{background:#faedf0}
+.doc-empty{display:grid;justify-items:center;gap:8px;padding:38px 12px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.doc-empty svg{width:32px;height:32px;color:var(--wine)}
+.doc-empty strong{font-size:18px;color:#31292c}
+@media(max-width:950px){
+ .workspace .rail{border-right:0;border-bottom:1px solid var(--line)}
+ .workspace .cabinet .rail strong{display:none}
+}
+@media(max-width:640px){
+ .workspace .file-pane .tools{grid-template-columns:minmax(0,1fr) 46px;gap:8px;margin-top:16px}
+ .workspace .file-pane .tools button.doc-refresh{width:46px;padding:0}
+ .doc-refresh span{display:none}
+ .workspace .file-pane :is(td,th){padding-inline:4px}
+ .workspace .file-pane td:first-child{padding-top:16px}
+ .workspace .file-pane td:nth-child(2){font-size:13px}
+ .doc-summary{font-size:12px}
+ .doc-name{gap:9px}
+ .workspace .file-pane form{padding:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .doc-refresh[aria-busy=true] svg{animation:doc-refresh-turn .85s linear infinite}
+ .workspace button,.workspace input{transition:background-color .16s,color .16s,border-color .16s,transform .16s}
+}
+@keyframes doc-refresh-turn{to{transform:rotate(360deg)}}
