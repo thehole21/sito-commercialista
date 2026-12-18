@@ -38,7 +38,7 @@ export default function Nav() {
         {reserved && <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 13a6 6 0 1 0-3-3L3 18v4h4v-3h3v-2z"/><circle cx="17" cy="7" r="1"/>
         </svg>}
-        {label}
+        <span className="nav-label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
       </Link>;
     });
   }
