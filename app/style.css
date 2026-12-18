@@ -905,13 +905,18 @@ body:has(.workspace,.contact-page,.access) .legal{padding-right:0}
 @keyframes doc-refresh-turn{to{transform:rotate(360deg)}}
 
 @font-face{
- font-family:"Space Grotesk";src:url("/fonts/SpaceGrotesk.woff2") format("woff2");
- font-weight:300 700;font-style:normal;font-display:swap
+ font-family:"IBM Plex Sans";src:url("/fonts/IBMPlexSans.woff2") format("woff2");
+ font-weight:100 700;font-style:normal;font-display:swap
 }
 .bar .navigation nav a{
- font-family:"Space Grotesk",Arial,sans-serif;font-weight:450;
- letter-spacing:-.015em;text-decoration:none
+ font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:500;
+ letter-spacing:0;text-decoration:none
 }
+.bar .navigation nav a:not(.private-entry){color:#141416}
+.bar .navigation nav a:not(.private-entry):hover{color:#751c32}
+.bar .navigation nav a.private-entry:not(:hover,:focus-visible,[aria-current]){color:#601529}
+.bar .navigation .desktop-links a{font-size:clamp(16px,1.32vw,18px)}
+.bar .navigation .sheet nav a{font-size:clamp(20px,4.9vw,23px)}
 .bar .navigation nav a[aria-current="page"]{font-weight:700}
 .nav-label{display:inline-grid}
 .nav-label>span{grid-area:1/1}
